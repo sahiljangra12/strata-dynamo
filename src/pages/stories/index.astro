@@ -1,0 +1,4 @@
+---
+import Base from "../../layouts/Base.astro"; import Head from "../../components/Head.astro"; import { B } from "../../lib/data.mjs"; import { STORIES } from "../../lib/studies.mjs";
+---
+<Base title="Field Notes" desc="Short explainers built on real data."><Head title="Field Notes"><p>Short explainers. One idea each, with real data to try it on.</p></Head><section class="sec" style="padding-top:10px"><div class="rows">{STORIES.map(s => <a class="row" href={B + `stories/${s.id}/`}><div><h3>{s.title}</h3><p>{s.blurb}</p></div><span class="r">{s.cat}</span></a>)}</div></section></Base>

@@ -1,0 +1,217 @@
+{
+ "datasets": {
+  "temperature": {
+   "status": "verified",
+   "retrieved": "2026-12-29T19:03:53Z",
+   "checked": "2026-12-29T19:04:13Z",
+   "sha256": {
+    "gistemp_table": "ce80db83cf8cb6ecd1c4eb64bade7d5c50f0e27436cba01f3c8cbce64fbbb342",
+    "gistemp_zonal": "b8b7b2ce7d2309bb1624b256fe67e800729ee5c693f5bc797e498e4aa2077d71"
+   },
+   "sources": [
+    "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
+    "https://data.giss.nasa.gov/gistemp/tabledata_v4/ZonAnn.Ts+dSST.csv"
+   ],
+   "first": "1880-01",
+   "last": "2026-11",
+   "records": 1763,
+   "missing": 0,
+   "revised": 0,
+   "files": [
+    "temperature.json",
+    "temperature_monthly.csv",
+    "temperature_annual.csv"
+   ],
+   "checks": [
+    "header and columns",
+    "years consecutive from 1880",
+    "values between -3 and 4 °C",
+    "1951–1980 mean is zero",
+    "no future month",
+    "past revisions no larger than 0.3 °C"
+   ]
+  },
+  "grid": {
+   "status": "verified",
+   "retrieved": "2026-12-29T19:03:53Z",
+   "checked": "2026-12-29T19:04:13Z",
+   "sha256": {
+    "gistemp_grid": "f54b55f2a3d601309607bce182b1607ed89d1cb95af4334b2b6c61e37befc4ae"
+   },
+   "sources": [
+    "https://data.giss.nasa.gov/pub/gistemp/gistemp1200_GHCNv4_ERSSTv5.nc.gz"
+   ],
+   "first": "1880-01",
+   "last": "2026-11",
+   "records": 25463804,
+   "missing": 3096796,
+   "files": [
+    "grid.bin",
+    "grid.json",
+    "grid_reconstruction.csv"
+   ],
+   "checks": [
+    "90 × 180 grid, south to north, 180°W to 180°E",
+    "scale factor 0.01 and fill value 32767",
+    "time axis has no gaps",
+    "area-weighted mean within 0.05 °C of the published value for 1951 onward (largest gap 0.016)"
+   ]
+  },
+  "co2": {
+   "status": "verified",
+   "retrieved": "2026-12-29T19:03:53Z",
+   "checked": "2026-12-29T19:04:13Z",
+   "sha256": {
+    "co2_mlo": "6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6"
+   },
+   "sources": [
+    "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv"
+   ],
+   "first": "1958-03",
+   "last": "2026-11",
+   "records": 825,
+   "missing": 0,
+   "files": [
+    "co2.json",
+    "co2_monthly.csv"
+   ],
+   "checks": [
+    "columns",
+    "values between 300 and 480 ppm",
+    "months consecutive",
+    "no future month",
+    "not shorter than the last verified version"
+   ]
+  },
+  "ch4": {
+   "status": "verified",
+   "retrieved": "2026-12-29T19:03:53Z",
+   "checked": "2026-12-29T19:04:13Z",
+   "sha256": {
+    "ch4_gl": "d3c7dd3557720cc08d069b6ee10e223b955a86c741e4cead06bf301d3d775e2c"
+   },
+   "sources": [
+    "https://gml.noaa.gov/webdata/ccgg/trends/ch4/ch4_mm_gl.csv"
+   ],
+   "first": "1983-07",
+   "last": "2026-08",
+   "records": 518,
+   "missing": 0,
+   "files": [
+    "ch4.json",
+    "ch4_monthly.csv"
+   ],
+   "checks": [
+    "columns",
+    "values between 1500 and 2300 ppb",
+    "months consecutive",
+    "no future month",
+    "not shorter than the last verified version"
+   ]
+  },
+  "n2o": {
+   "status": "verified",
+   "retrieved": "2026-12-29T19:03:53Z",
+   "checked": "2026-12-29T19:04:13Z",
+   "sha256": {
+    "n2o_gl": "5368b56d10e3f9bc782da8017c626ba680e46382997e864c9f35520a529d5312"
+   },
+   "sources": [
+    "https://gml.noaa.gov/webdata/ccgg/trends/n2o/n2o_mm_gl.csv"
+   ],
+   "first": "2001-01",
+   "last": "2026-08",
+   "records": 308,
+   "missing": 0,
+   "files": [
+    "n2o.json",
+    "n2o_monthly.csv"
+   ],
+   "checks": [
+    "columns",
+    "values between 300 and 380 ppb",
+    "months consecutive",
+    "no future month",
+    "not shorter than the last verified version"
+   ]
+  },
+  "carbon": {
+   "status": "verified",
+   "retrieved": "2026-12-29T19:03:53Z",
+   "checked": "2026-12-29T19:04:13Z",
+   "sha256": {
+    "owid_co2": "300fb68fe6b0d514ed7f5cf773df77d7e24a495438d84b76e2f39eba1584a0f7"
+   },
+   "sources": [
+    "https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv"
+   ],
+   "first": "1850",
+   "last": "2025",
+   "records": 24109,
+   "missing": 740,
+   "files": [
+    "carbon.json",
+    "carbon_world.json",
+    "carbon.csv"
+   ],
+   "checks": [
+    "columns",
+    "more than 190 countries",
+    "no duplicate country-years",
+    "per-capita equals emissions over population",
+    "country sum is 90–100% of the world total (the rest is international transport)"
+   ]
+  },
+  "energy": {
+   "status": "verified",
+   "retrieved": "2026-12-29T19:03:53Z",
+   "checked": "2026-12-29T19:04:13Z",
+   "sha256": {
+    "owid_energy": "266f2e2baad7975351bc9bb4aa061d22b1da9fe4c47d51d2ac6071e01e171f76"
+   },
+   "sources": [
+    "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv"
+   ],
+   "first": "1990",
+   "last": "2025",
+   "records": 6197,
+   "missing": 1499,
+   "files": [
+    "energy.json",
+    "energy.csv"
+   ],
+   "checks": [
+    "columns",
+    "no duplicate country-years",
+    "sources add up to total generation",
+    "shares between 0 and 100%"
+   ]
+  },
+  "air": {
+   "status": "verified",
+   "retrieved": "2026-12-29T19:03:53Z",
+   "checked": "2026-12-29T19:04:13Z",
+   "sha256": {
+    "airnow_baltimore": "be685dca6fbc0d7b9667dc73cf56e49f3eaea3cc12423efba181452d0b4640b1"
+   },
+   "sources": [
+    "https://raw.githubusercontent.com/sahiljangra12/Baltimore-air/main/data/stations_7d.json"
+   ],
+   "first": "2026-12-22T13:00Z",
+   "last": "2026-12-29T12:00Z",
+   "records": 2090,
+   "missing": 94,
+   "files": [
+    "air.json",
+    "air_baltimore.csv"
+   ],
+   "checks": [
+    "schema",
+    "series lengths match",
+    "stations within 40 km of Baltimore",
+    "concentrations plausible (small negatives are instrument noise and are kept)"
+   ]
+  }
+ },
+ "checked": "2026-12-29T19:04:13Z"
+}

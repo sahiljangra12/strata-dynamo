@@ -1,0 +1,56 @@
+name: Test and deploy
+on:
+  push: { branches: [main], paths-ignore: ["docs/**", "*.md"] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "deploy-${{ github.event_name == 'pull_request' && github.ref || 'pages' }}", cancel-in-progress: false }
+defaults: { run: { shell: bash } }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions: { contents: read, pages: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - run: scripts/guard.sh
+        if: github.event_name != 'pull_request'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: pipeline/requirements.txt }
+      - run: npm ci --no-audit --no-fund && pip install -q -r pipeline/requirements.txt -r tests/requirements.txt
+      - name: Unit and science tests
+        run: npm test
+      - name: Pipeline failure drills
+        run: python -m pytest -q tests/pipeline
+      - name: Reproduce the research
+        run: python research/run.py --check
+      - name: Read the Pages address
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - run: npm run build
+        env: { SITE_ORIGIN: "${{ steps.pages.outputs.origin }}" }
+      - name: Secrets and stray files
+        run: |
+          ! grep -rIlE 'gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY' --exclude-dir=node_modules --exclude-dir=.git . || { echo "possible secret"; exit 1; }
+          test ! -e dist/CNAME; du -sm dist
+      - run: npx playwright install --with-deps chromium
+        timeout-minutes: 15
+      - name: Browser and accessibility tests
+        run: npx playwright test
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
+        if: github.event_name != 'pull_request'
+        with: { path: dist, retention-days: 7 }
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'sahiljangra12/strata-dynamo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

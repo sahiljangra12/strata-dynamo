@@ -1,0 +1,28 @@
+name: Weekly check
+# Sundays: reproduce the research from a clean machine, test the live site, and notice missed refreshes.
+on:
+  schedule: [{ cron: "40 11 * * 0" }]
+  workflow_dispatch:
+permissions: { contents: read, actions: read, issues: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: vars.AUTOMATION_PAUSED != 'true' && github.repository == 'sahiljangra12/strata-dynamo'
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: pipeline/requirements.txt }
+      - run: pip install -q -r pipeline/requirements.txt -r tests/requirements.txt && python research/run.py --check
+      - run: node scripts/smoke.mjs https://sahiljangra12.github.io/strata-dynamo/
+      - name: Missed refresh
+        run: |
+          last=$(gh run list --workflow refresh.yml --status success --limit 1 --json createdAt --jq '.[0].createdAt // "1970-01-01T00:00:00Z"')
+          test $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 259200 || { echo "no successful refresh for three days"; exit 1; }
+      - name: Report
+        if: failure()
+        run: |
+          gh label create weekly-check --color D93F0B 2>/dev/null || true
+          [ "$(gh issue list --label weekly-check --state open --json number --jq length)" = 0 ] && gh issue create --title "Weekly check failed" --label weekly-check --body "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true

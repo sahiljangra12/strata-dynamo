@@ -1,0 +1,4 @@
+---
+import Base from "../layouts/Base.astro"; import { B } from "../lib/data.mjs";
+---
+<Base title="Page not found"><section class="scene"><div class="bg"><img src={B + "textures/city-lights.webp"} alt=""></div><div class="say"><h1>Off the map</h1><p>There is no page at this address.</p><div class="btns"><a class="btn" href={B}>Home</a><a class="btn" href={B + "search/"}>Search</a></div></div></section></Base>

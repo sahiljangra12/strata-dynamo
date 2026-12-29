@@ -1,0 +1,7 @@
+name: Data error
+description: A number, date, unit or source looks wrong
+labels: [data-error]
+body:
+  - { type: input, id: page, attributes: { label: Page address }, validations: { required: true } }
+  - { type: textarea, id: what, attributes: { label: What is wrong, and what should it be? }, validations: { required: true } }
+  - { type: input, id: source, attributes: { label: Source for the right value } }
