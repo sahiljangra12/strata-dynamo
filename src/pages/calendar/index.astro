@@ -1,0 +1,5 @@
+---
+import Base from "../../layouts/Base.astro"; import Head from "../../components/Head.astro"; import { CALENDAR } from "../../lib/meta.mjs";
+---
+<Base title="Research calendar 2027" desc="Twelve proposed investigations for 2027."><Head title="2027 calendar"><p>One proposed investigation a month. These are questions, not findings. A study that is not ready will not be published just because its month arrives.</p></Head><section class="sec" style="padding-top:10px"><div class="rows">{CALENDAR.map(([m, t, q, n]) => <div class="row"><div><h3>{t}</h3><p style="color:var(--ink)">{q}</p><p>{n}</p></div><span class="r">{m}</span></div>)}</div></section></Base>
+<style>.row:hover{padding-left:0}</style>

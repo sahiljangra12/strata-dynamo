@@ -1,0 +1,4 @@
+---
+const { spec } = Astro.props; const j = JSON.stringify(spec).replace(/</g, "\\u003c");
+---
+<figure data-chart class="chart"><script is:inline type="application/json" set:html={j}></script><figcaption><h3>{spec.title}</h3><p>{spec.sub}</p></figcaption><noscript><p>This chart needs JavaScript. The same numbers are in the data library as CSV files.</p></noscript></figure>

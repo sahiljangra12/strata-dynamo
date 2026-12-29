@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: Please cite the original data publisher as well as this site.
+title: StrataDynamo
+type: software
+authors: [{ name: Sahil }]
+version: 1.0.0
+date-released: 2026-12-29
+license: MIT
+url: https://sahiljangra12.github.io/strata-dynamo/
