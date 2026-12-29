@@ -2,7 +2,7 @@
 
 **Understanding Earth. Anticipating change.** A division of Sahil Lab.
 
-Live: https://sahiljangra12.github.io/strata-dynamo/
+Live: https://sahillab.com/strata-dynamo/
 
 A static site for exploring climate, air, land, water and energy with checked public data. It has a 3D globe and flat map with 17 layers, nine downloadable datasets, three reproducible studies, Baltimore heat by neighborhood, country and city profiles, and chart and map studios. Everything runs free on GitHub Pages and GitHub Actions.
 

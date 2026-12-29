@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with: { python-version: "3.13", cache: pip, cache-dependency-path: pipeline/requirements.txt }
       - run: pip install -q -r pipeline/requirements.txt -r tests/requirements.txt && python research/run.py --check
-      - run: node scripts/smoke.mjs https://sahiljangra12.github.io/strata-dynamo/
+      - run: node scripts/smoke.mjs https://sahillab.com/strata-dynamo/
       - name: Missed refresh
         run: |
           last=$(gh run list --workflow refresh.yml --status success --limit 1 --json createdAt --jq '.[0].createdAt // "1970-01-01T00:00:00Z"')

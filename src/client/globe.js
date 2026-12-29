@@ -24,8 +24,10 @@ export class Globe {
     this.ball = new Mesh(new SphereGeometry(1, small ? 96 : 160, small ? 64 : 100), this.mat); this.scene.add(this.ball);
     this.air = new Mesh(new SphereGeometry(1.085, 96, 64), new ShaderMaterial({ side: BackSide, blending: AdditiveBlending, transparent: true, depthWrite: false, uniforms: { sun: this.mat.uniforms.sun, eye: this.mat.uniforms.eye, lit: this.mat.uniforms.lit, ready: this.mat.uniforms.ready }, vertexShader: V, fragmentShader: `
       varying vec3 n; varying vec3 w; uniform vec3 sun, eye; uniform float lit, ready; void main(){ vec3 E = normalize(w-eye); float b = length(cross(eye, E)); float h = (b-1.)/.085; float a = h<0.?0.:exp(-h*5.)*(1.-smoothstep(.7,1.,h)); float c = dot(normalize(w), sun); gl_FragColor = vec4(vec3(.25,.55,1.)*a*ready*mix(.45, .03+1.05*smoothstep(-.25,.45,c), lit), a); }` })); this.scene.add(this.air);
-    const L = new TextureLoader(), q = small ? "2k" : "4k", fix = t => { t.colorSpace = NoColorSpace; t.wrapS = RepeatWrapping; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; };
-    this.loaded = Promise.all(["day", "night"].map(k => L.loadAsync(`${this.o.base}textures/${k}-${q}.webp`).then(t => { this.mat.uniforms[k].value = fix(t); }))).then(() => { this.t0 = performance.now(); this.kick(); this.o.onready?.(); });
+    const L = new TextureLoader(), fix = t => { t.colorSpace = NoColorSpace; t.wrapS = RepeatWrapping; t.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy()); return t; };
+    const get = q => Promise.all(["day", "night"].map(k => L.loadAsync(`${this.o.base}textures/${k}-${q}.webp`))).then(([a, b]) => { const U = this.mat.uniforms; U.day.value = fix(a); U.night.value = fix(b); this.kick(); });
+    // The light pictures come first so the globe appears quickly. Large screens then get the sharp ones.
+    this.loaded = get("2k").then(() => { this.t0 = performance.now(); this.kick(); this.o.onready?.(); if (!small) get("4k").catch(() => {}); });
     if (this.o.interactive) this.controls(r.domElement); new ResizeObserver(() => this.size()).observe(host); this.size();
     this.vis = true; new IntersectionObserver(e => { this.vis = e[0].isIntersecting; this.kick(); }).observe(host); document.addEventListener("visibilitychange", () => this.kick());
     r.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); this.lost = true; this.o.onlost?.(); }); r.domElement.addEventListener("webglcontextrestored", () => { this.lost = false; this.kick(); });
