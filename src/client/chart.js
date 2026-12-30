@@ -22,14 +22,14 @@ export function xText(s, x) {
   return String(x);
 }
 export function draw(s, W, H, exporting) {
-  const narrow = W < 520, fs = exporting ? 15 : 13, svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, xmlns: NS, "font-family": "Barlow, 'Helvetica Neue', Arial, sans-serif", "font-size": fs, role: "img", "aria-label": `${s.title}. ${s.sub || ""}` });
+  const narrow = W < 520, fs = exporting ? 15 : 13, svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, xmlns: NS, "font-family": "Mona Sans, 'Helvetica Neue', Arial, sans-serif", "font-size": fs, role: "img", "aria-label": `${s.title}. ${s.sub || ""}` });
   let top = 14, bottom = 30;
   if (exporting) {
     svg.append(el("rect", { width: W, height: H, fill: "#03080B" }));
     const t = wrap(s.title, Math.floor(W / 13)); t.forEach((l, i) => svg.append(el("text", { x: 28, y: 44 + i * 28, fill: INK, "font-size": 24, "font-weight": 600 }, l))); top = 52 + t.length * 28;
     const sb = wrap([s.sub, s.unit].filter(Boolean).join(" · "), Math.floor(W / 7.5)); sb.forEach((l, i) => svg.append(el("text", { x: 28, y: top + i * 20, fill: DIM }, l))); top += sb.length * 20 + 12;
     if (s.series?.length > 1 && s.type !== "stripes") { let x = 28, y = top; for (const [i, q] of s.series.entries()) { const w = q.name.length * 8 + 34; if (x + w > W - 20) { x = 28; y += 22; } svg.append(el("rect", { x, y: y - 9, width: 12, height: 12, rx: 2, fill: q.color || CAT[i % 8] }), el("text", { x: x + 18, y: y + 2, fill: INK }, q.name)); x += w; } top = y + 24; }
-    const src = wrap(`Source: ${s.source}. StrataDynamo, a division of Sahil Lab.`, Math.floor(W / 7.2)); src.forEach((l, i) => svg.append(el("text", { x: 28, y: H - 16 - (src.length - 1 - i) * 18, fill: DIM, "font-size": 13 }, l))); bottom = 40 + src.length * 18;
+    const src = wrap(`Source: ${s.source}. StrataDynamo, a division of Sahil Labs.`, Math.floor(W / 7.2)); src.forEach((l, i) => svg.append(el("text", { x: 28, y: H - 16 - (src.length - 1 - i) * 18, fill: DIM, "font-size": 13 }, l))); bottom = 40 + src.length * 18;
   }
   const color = (q, i) => q.color || CAT[i % 8];
   if (s.type === "stripes") {
