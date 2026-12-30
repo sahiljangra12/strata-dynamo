@@ -1,4 +1,4 @@
 ---
 import { B } from "../lib/data.mjs"; const { title, img, alt = "" } = Astro.props;
 ---
-<header class="head">{img && <div class="bg"><img src={B + img} alt={alt} fetchpriority="high"></div>}<h1>{title}</h1><slot /></header>
+<header class:list={["head", { "keep-dark": img }]}>{img && <div class="bg"><img src={B + img} alt={alt} fetchpriority="high"></div>}<h1>{title}</h1><slot /></header>

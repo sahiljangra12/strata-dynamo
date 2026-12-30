@@ -1,6 +1,8 @@
 // One chart component for the whole site. Every figure carries its title, unit, source and dates into its exports.
 import { scaleLinear, scaleLog } from "d3-scale"; import { line, area, stack } from "d3-shape"; import { CAT, anomalyColor, css } from "../lib/science.js";
-const NS = "http://www.w3.org/2000/svg", INK = "#EDF5F7", DIM = "#A6B8C5", GRID = "#17303a";
+const NS = "http://www.w3.org/2000/svg"; let INK, DIM, GRID, AXIS, BACK, BAND;
+/** On the page the colors follow light or dark. An exported picture is always the dark version, with fixed colors. */
+const tone = out => [INK, DIM, GRID, AXIS, BACK, BAND] = out ? ["#EDF5F7", "#A6B8C5", "#17303a", "#48606b", "#03080B", "#0f2a33"] : ["var(--L-ink)", "var(--L-mute)", "var(--L-line)", "var(--L-line2)", "var(--L-bg)", "var(--L-2)"]; tone(false);
 const el = (n, a = {}, t) => { const e = document.createElementNS(NS, n); for (const k in a) if (a[k] != null) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
 const h = (n, a = {}, ...c) => { const e = document.createElement(n); for (const k in a) k.startsWith("on") ? e.addEventListener(k.slice(2), a[k]) : a[k] != null && e.setAttribute(k, a[k]); e.append(...c); return e; };
 export const fmt = (v, d) => v == null || !Number.isFinite(v) ? "no data" : v.toLocaleString("en-US", { maximumFractionDigits: d ?? (Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2) }).replace("-", "−");
@@ -22,10 +24,10 @@ export function xText(s, x) {
   return String(x);
 }
 export function draw(s, W, H, exporting) {
-  const narrow = W < 520, fs = exporting ? 15 : 13, svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, xmlns: NS, "font-family": "Mona Sans, 'Helvetica Neue', Arial, sans-serif", "font-size": fs, role: "img", "aria-label": `${s.title}. ${s.sub || ""}` });
+  tone(exporting); const narrow = W < 520, fs = exporting ? 15 : 13, svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, xmlns: NS, "font-family": "Mona Sans, 'Helvetica Neue', Arial, sans-serif", "font-size": fs, role: "img", "aria-label": `${s.title}. ${s.sub || ""}` });
   let top = 14, bottom = 30;
   if (exporting) {
-    svg.append(el("rect", { width: W, height: H, fill: "#03080B" }));
+    svg.append(el("rect", { width: W, height: H, fill: BACK }));
     const t = wrap(s.title, Math.floor(W / 13)); t.forEach((l, i) => svg.append(el("text", { x: 28, y: 44 + i * 28, fill: INK, "font-size": 24, "font-weight": 600 }, l))); top = 52 + t.length * 28;
     const sb = wrap([s.sub, s.unit].filter(Boolean).join(" · "), Math.floor(W / 7.5)); sb.forEach((l, i) => svg.append(el("text", { x: 28, y: top + i * 20, fill: DIM }, l))); top += sb.length * 20 + 12;
     if (s.series?.length > 1 && s.type !== "stripes") { let x = 28, y = top; for (const [i, q] of s.series.entries()) { const w = q.name.length * 8 + 34; if (x + w > W - 20) { x = 28; y += 22; } svg.append(el("rect", { x, y: y - 9, width: 12, height: 12, rx: 2, fill: q.color || CAT[i % 8] }), el("text", { x: x + 18, y: y + 2, fill: INK }, q.name)); x += w; } top = y + 24; }
@@ -44,7 +46,7 @@ export function draw(s, W, H, exporting) {
     s.bars.forEach((b, i) => {
       const y = top + i * bh, c = y + bh / 2; svg.append(el("text", { x: L - 10, y: c + 4, fill: INK, "text-anchor": "end" }, b.name));
       if (s.type === "bars") { const a = x(0), e = x(b.v), t = Math.min(22, bh - 4); svg.append(el("rect", { x: Math.min(a, e), y: c - t / 2, width: Math.max(1, Math.abs(e - a)), height: t, rx: 3, fill: b.color || CAT[0] }), el("text", { x: e + (b.v < 0 ? -6 : 6), y: c + 4, fill: INK, "text-anchor": b.v < 0 ? "end" : "start" }, fmt(b.v))); }
-      else svg.append(el("line", { x1: x(b.a), x2: x(b.b), y1: c, y2: c, stroke: "#48606b", "stroke-width": 3 }), el("circle", { cx: x(b.a), cy: c, r: 6, fill: CAT[0], stroke: "#03080B", "stroke-width": 2 }), el("rect", { x: x(b.b) - 5.5, y: c - 5.5, width: 11, height: 11, fill: CAT[1], stroke: "#03080B", "stroke-width": 2 }));
+      else svg.append(el("line", { x1: x(b.a), x2: x(b.b), y1: c, y2: c, stroke: AXIS, "stroke-width": 3 }), el("circle", { cx: x(b.a), cy: c, r: 6, fill: CAT[0], stroke: BACK, "stroke-width": 2 }), el("rect", { x: x(b.b) - 5.5, y: c - 5.5, width: 11, height: 11, fill: CAT[1], stroke: BACK, "stroke-width": 2 }));
     });
     return { svg, hitY: y => { const i = Math.floor((y - top) / bh); const b = s.bars[i]; return b && { i, py: top + (i + .5) * bh, name: b.name, rows: s.type === "bars" ? [["", b.color || CAT[0], b.v]] : [[s.names[0], CAT[0], b.a], [s.names[1], CAT[1], b.b]] }; } };
   }
@@ -55,14 +57,14 @@ export function draw(s, W, H, exporting) {
   const yS = (s.y?.log ? scaleLog() : scaleLinear()).domain([y0, y1]).nice(s.y?.log ? undefined : 5), ticks = yS.ticks(5).filter((t, i, a) => !s.y?.log || a.length < 8 || /^[125]/.test(String(t).replace(/^0\.0*/, "")));
   const L = Math.max(34, ...ticks.map(t => fmt(t).length * 7.4 + 12)), rl = s.type === "line" && s.series.length > 1 && s.series.length <= 4 && !narrow && !exporting ? Math.max(...s.series.map(q => q.name.length)) * 7 + 16 : 16;
   const x = scaleLinear([Math.min(...xs), Math.max(...xs)], [L, W - rl]); if (pts) x.nice(5); yS.range([H - bottom - (s.xTitle || pts ? 18 : 0), top]); const b = yS.range()[0];
-  for (const t of ticks) svg.append(el("line", { x1: L, x2: W - rl, y1: yS(t), y2: yS(t), stroke: t === 0 ? "#48606b" : GRID }), el("text", { x: L - 8, y: yS(t) + 4, fill: DIM, "text-anchor": "end" }, fmt(t)));
+  for (const t of ticks) svg.append(el("line", { x1: L, x2: W - rl, y1: yS(t), y2: yS(t), stroke: t === 0 ? AXIS : GRID }), el("text", { x: L - 8, y: yS(t) + 4, fill: DIM, "text-anchor": "end" }, fmt(t)));
   const span = x.domain()[1] - x.domain()[0], xt = s.xDates === "hour" ? Array.from({ length: Math.floor(span / 864e5) + 1 }, (_, i) => Math.ceil((x.domain()[0] - 5 * 36e5) / 864e5) * 864e5 + 5 * 36e5 + i * 864e5).filter(t => t <= x.domain()[1]).filter((_, i) => !narrow || i % 2 === 0) : x.ticks(narrow ? 4 : 8).filter(t => pts || Number.isInteger(t));
   for (const t of xt) svg.append(el("text", { x: x(t), y: b + 20, fill: DIM, "text-anchor": "middle" }, s.xDates === "hour" ? new Date(t).toLocaleDateString("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" }) : pts ? fmt(t) : t));
   if (pts) { svg.append(el("text", { x: (L + W - rl) / 2, y: b + 40, fill: DIM, "text-anchor": "middle" }, s.xLabel)); }
-  for (const n of s.notes || []) svg.append(el("line", { x1: x(n.x), x2: x(n.x), y1: top, y2: b, stroke: "#48606b", "stroke-dasharray": "3 4" }), el("text", { x: x(n.x) + 6, y: top + 10, fill: DIM }, n.text));
-  if (s.band) svg.append(el("rect", { x: x(s.band[0]), y: top, width: x(s.band[1]) - x(s.band[0]), height: b - top, fill: "#0f2a33" }), el("text", { x: (x(s.band[0]) + x(s.band[1])) / 2, y: top + 14, fill: DIM, "text-anchor": "middle" }, narrow ? "ref." : "reference period"));
-  if (pts) pts.forEach(p => svg.append(el("circle", { cx: x(p[0]), cy: yS(p[1]), r: 4, fill: s.color || CAT[0], "fill-opacity": .75, stroke: "#03080B", "stroke-width": 1 })));
-  else if (stacked) stacked.forEach((q, i) => svg.append(el("path", { d: area().x(d => x(d.data[0])).y0(d => yS(d[0])).y1(d => yS(d[1]))(q), fill: color(s.series[i], i), stroke: "#03080B", "stroke-width": 1.2 })));
+  for (const n of s.notes || []) svg.append(el("line", { x1: x(n.x), x2: x(n.x), y1: top, y2: b, stroke: AXIS, "stroke-dasharray": "3 4" }), el("text", { x: x(n.x) + 6, y: top + 10, fill: DIM }, n.text));
+  if (s.band) svg.append(el("rect", { x: x(s.band[0]), y: top, width: x(s.band[1]) - x(s.band[0]), height: b - top, fill: BAND }), el("text", { x: (x(s.band[0]) + x(s.band[1])) / 2, y: top + 14, fill: DIM, "text-anchor": "middle" }, narrow ? "ref." : "reference period"));
+  if (pts) pts.forEach(p => svg.append(el("circle", { cx: x(p[0]), cy: yS(p[1]), r: 4, fill: s.color || CAT[0], "fill-opacity": .75, stroke: BACK, "stroke-width": 1 })));
+  else if (stacked) stacked.forEach((q, i) => svg.append(el("path", { d: area().x(d => x(d.data[0])).y0(d => yS(d[0])).y1(d => yS(d[1]))(q), fill: color(s.series[i], i), stroke: BACK, "stroke-width": 1.2 })));
   else if (s.type === "columns") { const q = s.series[0], w = Math.max(1, (W - rl - L) / (span + 1) - 1); q.data.forEach(([a, v]) => v != null && svg.append(el("rect", { x: x(a) - w / 2, width: w, y: Math.min(yS(0), yS(v)), height: Math.max(.5, Math.abs(yS(v) - yS(0))), fill: s.diverging ? css(anomalyColor(v, 1.6)) : color(q, 0) }))); }
   else {
     const ends = []; s.series.forEach((q, i) => { const g = line().defined(d => d[1] != null).x(d => x(d[0])).y(d => yS(d[1])); if (s.type === "area") svg.append(el("path", { d: area().defined(d => d[1] != null).x(d => x(d[0])).y0(b).y1(d => yS(d[1]))(q.data), fill: color(q, i), "fill-opacity": .16 })); svg.append(el("path", { d: g(q.data), fill: "none", stroke: color(q, i), "stroke-width": q.width || 2, "stroke-dasharray": q.dash, "stroke-linejoin": "round" })); const e = q.data.findLast(d => d[1] != null); if (e) ends.push({ y: yS(e[1]) + 4, x: x(e[0]) + 8, n: q.name }); });
@@ -78,7 +80,7 @@ export async function exportChart(s, kind) {
   const n = "stratadynamo-" + slug(s.title);
   if (kind === "csv") { const t = table(s); return save(new Blob([`# ${s.title}\n# Unit: ${s.unit}\n# Source: ${s.source}\n` + [t.head, ...t.rows].map(r => r.map(csvSafe).join()).join("\n") + "\n"], { type: "text/csv" }), n + ".csv"); }
   if (kind === "json") return save(new Blob([JSON.stringify(s, null, 1)], { type: "application/json" }), n + ".json");
-  const { svg } = draw(s, 1200, s.type === "bars" || s.type === "dumbbell" ? Math.max(675, s.bars.length * 30 + 220) : 675, true), x = new XMLSerializer().serializeToString(svg);
+  const { svg } = draw(s, 1200, s.type === "bars" || s.type === "dumbbell" ? Math.max(675, s.bars.length * 30 + 220) : 675, true), x = new XMLSerializer().serializeToString(svg); tone(false);
   if (kind === "svg") return save(new Blob([x], { type: "image/svg+xml" }), n + ".svg");
   const im = new Image(); await new Promise((r, j) => { im.onload = r; im.onerror = j; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(x); });
   const c = h("canvas", { width: svg.getAttribute("width") * 2, height: svg.getAttribute("height") * 2 }); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); c.toBlob(b => save(b, n + ".png"));
