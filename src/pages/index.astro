@@ -8,7 +8,7 @@ const W = 1600, H = 900, d = co2.monthly, x = i => i / (d.length - 1) * W, y = v
 const T = S3.table, pick = ["CHE", "GBR", "USA", "DEU", "CHN", "ZAF"].map(k => T.find(r => r[0] === k)).filter(Boolean), mx = Math.max(...pick.flatMap(r => [r[4], r[5]]));
 ---
 <Base>
-<section class="scene hero"><div class="bg" id="globe"><img src={B + "textures/hero-fallback.webp"} alt="" id="still" hidden></div><div class="say rise on"><h1>A living planet.<br>A changing world.</h1><p>Explore Earth's climate, atmosphere, landscapes and energy systems through transparent scientific observations.</p>
+<section class="scene hero"><div class="bg" id="globe"><img src={B + "textures/hero-fallback.webp"} alt="" id="still" hidden></div><div class="say rise on"><h1 class="fam-h">A living planet.<br>A changing world.</h1><p class="fam-l">Explore Earth's climate, atmosphere, landscapes and energy systems through transparent scientific observations.</p>
 <div class="btns"><a class="btn" href={B + "earth/"}>Explore Earth</a><a class="btn" href={B + "cities/"}>Investigate a city</a></div></div>
 <p class="credit"><span id="sun">Lit from the Sun's position now.</span> NASA Blue Marble and city lights: past composites, not live pictures. <button id="pause" class="lnk" type="button">Pause</button></p></section>
 
