@@ -14,3 +14,6 @@ def test_the_missing_poverty_tract_does_not_change_the_answer():
     for k in("5","10","20"): assert X["all"]["area_to_people"][k]["shared"]==X["sd002_sample"]["area_to_people"][k]["shared"]
 def test_the_published_numbers_are_reproduced():
     r=subprocess.run([sys.executable,"research/sd004.py","--check"],cwd=R,capture_output=True,text=True); assert r.returncode==0, r.stdout+r.stderr
+def test_no_page_uses_the_range_that_includes_water():
+    assert not [str(p) for p in (R/"src").rglob("*.astro") if "S2.range" in p.read_text()]
+    lo,hi=json.loads((R/"public/data/research/SD-004.json").read_text())["land_range"]; _,v,_=V.build(); assert [round(min(v["land"].values()),1),round(max(v["land"].values()),1)]==[lo,hi]

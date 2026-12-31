@@ -4,6 +4,8 @@
 
 Correction to SD-002: 0.14 to 0.55 is the middle 95% of the random zonings, not their full range, which is 0.05 to 0.66. All 1,000 zonings are published, with a second calculation and a test for the ends.
 
+Correction to the gap between Baltimore's hottest and coolest tracts: 13 °C counting land only, not 15 °C. Water had lowered the coolest average.
+
 New study SD-004 compares three ways to rank Baltimore's hottest tracts. The map can show ground temperature where people live.
 
 ## 30 December 2026
