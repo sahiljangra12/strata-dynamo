@@ -3,7 +3,7 @@
   "temperature": {
    "status": "verified",
    "retrieved": "2026-12-29T19:03:53Z",
-   "checked": "2026-12-30T16:19:53Z",
+   "checked": "2026-12-31T16:33:43Z",
    "sha256": {
     "gistemp_table": "ce80db83cf8cb6ecd1c4eb64bade7d5c50f0e27436cba01f3c8cbce64fbbb342",
     "gistemp_zonal": "b8b7b2ce7d2309bb1624b256fe67e800729ee5c693f5bc797e498e4aa2077d71"
@@ -34,7 +34,7 @@
   "grid": {
    "status": "verified",
    "retrieved": "2026-12-29T19:03:53Z",
-   "checked": "2026-12-30T16:19:53Z",
+   "checked": "2026-12-31T16:33:43Z",
    "sha256": {
     "gistemp_grid": "f54b55f2a3d601309607bce182b1607ed89d1cb95af4334b2b6c61e37befc4ae"
    },
@@ -60,7 +60,7 @@
   "co2": {
    "status": "verified",
    "retrieved": "2026-12-29T19:03:53Z",
-   "checked": "2026-12-30T16:19:53Z",
+   "checked": "2026-12-31T16:33:43Z",
    "sha256": {
     "co2_mlo": "6b9fb4b215dfc1b83c5248c37c2b6b2d87728600bbd920aaee7bc67b144a52a6"
    },
@@ -86,7 +86,7 @@
   "ch4": {
    "status": "verified",
    "retrieved": "2026-12-29T19:03:53Z",
-   "checked": "2026-12-30T16:19:53Z",
+   "checked": "2026-12-31T16:33:43Z",
    "sha256": {
     "ch4_gl": "d3c7dd3557720cc08d069b6ee10e223b955a86c741e4cead06bf301d3d775e2c"
    },
@@ -112,7 +112,7 @@
   "n2o": {
    "status": "verified",
    "retrieved": "2026-12-29T19:03:53Z",
-   "checked": "2026-12-30T16:19:53Z",
+   "checked": "2026-12-31T16:33:43Z",
    "sha256": {
     "n2o_gl": "5368b56d10e3f9bc782da8017c626ba680e46382997e864c9f35520a529d5312"
    },
@@ -138,7 +138,7 @@
   "carbon": {
    "status": "verified",
    "retrieved": "2026-12-29T19:03:53Z",
-   "checked": "2026-12-30T16:19:53Z",
+   "checked": "2026-12-31T16:33:43Z",
    "sha256": {
     "owid_co2": "300fb68fe6b0d514ed7f5cf773df77d7e24a495438d84b76e2f39eba1584a0f7"
    },
@@ -165,7 +165,7 @@
   "energy": {
    "status": "verified",
    "retrieved": "2026-12-29T19:03:53Z",
-   "checked": "2026-12-30T16:19:53Z",
+   "checked": "2026-12-31T16:33:43Z",
    "sha256": {
     "owid_energy": "266f2e2baad7975351bc9bb4aa061d22b1da9fe4c47d51d2ac6071e01e171f76"
    },
@@ -189,18 +189,18 @@
   },
   "air": {
    "status": "verified",
-   "retrieved": "2026-12-30T16:19:53Z",
-   "checked": "2026-12-30T16:19:53Z",
+   "retrieved": "2026-12-31T16:33:43Z",
+   "checked": "2026-12-31T16:33:43Z",
    "sha256": {
-    "airnow_baltimore": "2f7fab977d70e436ff504ede9c7f3b8ed8c5edaf96daa42dddbc4e866232bf5c"
+    "airnow_baltimore": "eb440b673beeb89429af66e26dac515961536de74a18e7b8ca7ea58523c8af3c"
    },
    "sources": [
     "https://raw.githubusercontent.com/sahiljangra12/Baltimore-air/main/data/stations_7d.json"
    ],
-   "first": "2026-12-23T09:00Z",
-   "last": "2026-12-30T08:00Z",
-   "records": 2109,
-   "missing": 75,
+   "first": "2026-12-24T15:00Z",
+   "last": "2026-12-31T14:00Z",
+   "records": 2125,
+   "missing": 59,
    "files": [
     "air.json",
     "air_baltimore.csv"
@@ -213,5 +213,5 @@
    ]
   }
  },
- "checked": "2026-12-30T16:19:53Z"
+ "checked": "2026-12-31T16:33:43Z"
 }
