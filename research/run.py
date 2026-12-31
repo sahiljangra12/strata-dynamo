@@ -27,6 +27,10 @@ def sd001():
         max_gap_weighted=rd(max(map(abs,d))),mean_gap_weighted=rd(np.mean(np.abs(d))),max_gap_unweighted=rd(max(map(abs,e))),mean_gap_unweighted=rd(np.mean(np.abs(e))),
         arctic_cells=rd(arc.mean()*100,1),arctic_area=rd(w[arc].sum()/w.sum()*100,1),baselines=m)
 
+DRAWS=[]  # every random zoning: number, two rank correlations, and one letter per tract naming its zone
+def draws_csv():
+    return "draw,rho_poverty_heat,rho_trees_heat,zone_of_each_tract\n"+"".join(f"{i},{a:.10f},{b:.10f},{k}\n" for i,a,b,k in DRAWS)
+
 def sd002(draws=1000,seed=20261229):
     from shapely.geometry import shape
     from shapely.strtree import STRtree
@@ -45,20 +49,21 @@ def sd002(draws=1000,seed=20261229):
     c1,c2,c3,c4=agg(csa)
     # zoning effect: grow random contiguous zones, as many as there are community areas
     tr=STRtree(g); nb=[[int(j) for j in tr.query(x.buffer(1e-5)) if j!=i and g[j].intersects(x.buffer(1e-5))] for i,x in enumerate(g)]
-    Z=[]
+    Z=[]; keep=[]; A="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
     for _ in range(draws):
         lab=-np.ones(len(P),int); seeds=rng.choice(len(P),len(u),replace=False); lab[seeds]=np.arange(len(u)); front=[(s,t) for s in seeds for t in nb[s]]
         while front:
             k=rng.integers(len(front)); s,t=front[k]; front[k]=front[-1]; front.pop()
             if lab[t]<0: lab[t]=lab[s]; front+=[(t,v) for v in nb[t] if lab[v]<0]
         lab[lab<0]=np.arange((lab<0).sum())+10**6
-        x,y,tt,ll=agg(lab); Z.append((rho(x,y),rho(ll,tt)))
+        x,y,tt,ll=agg(lab); Z.append((rho(x,y),rho(ll,tt))); keep.append("".join(A[v] for v in lab))  # a label past 61 would mean an unassigned tract, and fails here
+    DRAWS[:]=[(i+1,a,b,k) for i,((a,b),k) in enumerate(zip(Z,keep))]
     z=np.array(Z); h=np.histogram(z[:,0],bins=np.arange(-.2,1.01,.05))
-    return dict(id="SD-002",n_tracts=len(P),n_csa=len(u),population=int(pop.sum()),draws=draws,seed=seed,
+    return dict(id="SD-002",version="1.1",n_tracts=len(P),n_csa=len(u),population=int(pop.sum()),draws=draws,seed=seed,
         city_area=rd(wm(lst,area),2),city_pop=rd(wm(lstp,pop),2),pop_minus_area=[rd(wm(lstp,pop)-wm(lst,area),2)]+[rd(x,2) for x in ci(2)],range=[rd(lst.min(),1),rd(lst.max(),1)],
         poor=rd(wm(lstp,poor),2),nonpoor=rd(wm(lstp,non),2),gap=[rd(gap(allx),2)]+[rd(x,2) for x in ci(0)],
-        rho_pov=dict(tract=rd(rho(lstp,pov),2),ci=[rd(x,2) for x in ci(1)],csa=rd(rho(c1,c2),2),zones=[rd(np.quantile(z[:,0],q),2) for q in(.025,.5,.975)]),
-        rho_tree=dict(tract=rd(rho(lst,tree),2),ci=[rd(x,2) for x in ci(3)],csa=rd(rho(c4,c3),2),zones=[rd(np.quantile(z[:,1],q),2) for q in(.025,.5,.975)]),
+        rho_pov=dict(tract=rd(rho(lstp,pov),2),ci=[rd(x,2) for x in ci(1)],csa=rd(rho(c1,c2),2),zones=[rd(np.quantile(z[:,0],q),2) for q in(.025,.5,.975)],extremes=[rd(z[:,0].min(),2),rd(z[:,0].max(),2)]),
+        rho_tree=dict(tract=rd(rho(lst,tree),2),ci=[rd(x,2) for x in ci(3)],csa=rd(rho(c4,c3),2),zones=[rd(np.quantile(z[:,1],q),2) for q in(.025,.5,.975)],extremes=[rd(z[:,1].min(),2),rd(z[:,1].max(),2)]),
         hist=[[rd(b,2),int(n)] for b,n in zip(h[1],h[0])],points=[[p["pov"],p["lstp"],p["tree"],p["lst"],p["id"]] for p in P])
 
 def sd003():
@@ -85,6 +90,11 @@ if __name__=="__main__":
     O.mkdir(parents=True,exist_ok=True); bad=0
     for f in (sd001,sd002,sd003):
         r=json.loads(json.dumps(f())); p=O/(r["id"]+".json")
+        if r["id"]=="SD-002":
+            q=O/"SD-002-draws.csv"
+            if "--check" not in sys.argv: q.write_text(draws_csv())
+            else:
+                same=[l.split(",")[3] for l in q.read_text().split()]==[l.split(",")[3] for l in draws_csv().split()]; bad+=not same; print("SD-002 zonings","reproduced" if same else "DO NOT MATCH")
         if "--check" in sys.argv: ok=close(json.loads(p.read_text()),r); bad+=not ok; print(r["id"],"reproduced" if ok else "DOES NOT MATCH")
         else: p.write_text(json.dumps(r,separators=(",",":"),ensure_ascii=False)); print(r["id"],{k:v for k,v in r.items() if k not in("published","weighted","unweighted","points","table","series","hist")})
     sys.exit(bad)

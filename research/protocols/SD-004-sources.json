@@ -1,0 +1,20 @@
+{
+ "study": "SD-004",
+ "retrieved": "2026-12-31",
+ "files": [
+  {
+   "path": "data/source/baltimore_blocks.csv",
+   "sha256": "8f029bf4f37a4945a57e27ba260572f46b708c6e1f1fc6460af77c2ccdaae257",
+   "origin": "https://github.com/sahiljangra12/baltimore-heat-atlas/blob/81b292e612f753d8f2840a7cff495614cfc3d534/data/processed/blocks_lst.csv",
+   "origin_sha256": "ba667f9161e3b7b6b0f973669bb5ba05f8984fba90d137691355e29e2e2a4ff4",
+   "change": "Kept six of nine columns. No value was changed.",
+   "license": "MIT for the table. Landsat (USGS) and 2020 Census block counts are US public domain."
+  },
+  {
+   "path": "public/data/baltimore_tracts.csv",
+   "sha256": "fb6c4a9bdefb69c67a7ef2584e6b6ec69f827f4a0e4fe06b1ea5c45a8d3a334e",
+   "origin": "Baltimore Heat Atlas tract table, unchanged since StrataDynamo 1.0.0",
+   "license": "MIT for the table. Inputs are US public domain."
+  }
+ ]
+}

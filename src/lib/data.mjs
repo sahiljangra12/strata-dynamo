@@ -2,7 +2,7 @@ import fs from "node:fs"; import path from "node:path";
 const D = path.resolve("public/data"); export const J = f => JSON.parse(fs.readFileSync(path.join(D, f), "utf8"));
 export const B = "/strata-dynamo/";
 export const manifest = J("manifest.json"), temp = J("temperature.json"), grid = J("grid.json"), co2 = J("co2.json"), ch4 = J("ch4.json"), n2o = J("n2o.json"), carbon = J("carbon.json"), carbonW = J("carbon_world.json"), energy = J("energy.json"), air = J("air.json"), balt = J("baltimore.geojson");
-export const S1 = J("research/SD-001.json"), S2 = J("research/SD-002.json"), S3 = J("research/SD-003.json");
+export const S1 = J("research/SD-001.json"), S2 = J("research/SD-002.json"), S3 = J("research/SD-003.json"), S4 = J("research/SD-004.json");
 export const NAV = [["Earth", "earth/"], ["Climate", "climate/"], ["Satellites", "satellites/"], ["Cities", "cities/"], ["Environment", "environment/"], ["Energy", "energy/"], ["Research", "research/"], ["Data", "datasets/"]];
 export const MORE = [["Search", "search/"], ["Compare countries", "compare/"], ["Map Studio", "map-studio/"], ["Chart Studio", "chart-studio/"], ["Field Notes", "stories/"], ["Methods", "methods/"], ["Sources", "sources/"], ["Calendar", "calendar/"], ["Updates", "updates/"], ["Corrections", "corrections/"], ["About", "about/"]];
 const MO = "January February March April May June July August September October November December".split(" ");
